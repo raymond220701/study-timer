@@ -812,7 +812,7 @@
   </div>
 
   <!-- MODAL: Xac nhan -->
-  <div id="modal-confirm" class="modal-backdrop">
+  <div id="modal-confirm" class="modal-backdrop" style="z-index:120;">
     <div class="modal-box">
       <div class="modal-head">
         <h2 id="confirm-title">Xác nhận</h2>
@@ -1787,8 +1787,8 @@
                   '<div class="mgr-btns">' +
                     (idx > 0 ? '<button class="mgr-btn" data-mact="up" data-id="' + s.id + '" type="button">↑</button>' : '') +
                     (idx < activeList.length - 1 ? '<button class="mgr-btn" data-mact="down" data-id="' + s.id + '" type="button">↓</button>' : '') +
-                    '<button class="mgr-btn" data-mact="archive" data-id="' + s.id + '" type="button">Đã xong</button>' +
-                    (!s.core ? '<button class="mgr-btn danger" data-mact="delete" data-id="' + s.id + '" type="button">Xóa</button>' : '') +
+                    '<button class="mgr-btn" data-mact="archive" data-id="' + s.id + '" type="button">Ẩn</button>' +
+                    '<button class="mgr-btn danger" data-mact="delete" data-id="' + s.id + '" type="button">Xóa</button>' +
                   '</div>' +
                 '</div>'
               );
@@ -1805,7 +1805,7 @@
                   '</div>' +
                   '<div class="mgr-btns">' +
                     '<button class="mgr-btn restore" data-mact="restore" data-id="' + s.id + '" type="button">Khôi phục</button>' +
-                    (!s.core ? '<button class="mgr-btn danger" data-mact="delete" data-id="' + s.id + '" type="button">Xóa</button>' : '') +
+                    '<button class="mgr-btn danger" data-mact="delete" data-id="' + s.id + '" type="button">Xóa</button>' +
                   '</div>' +
                 '</div>'
               );
@@ -1888,9 +1888,11 @@
         openModal('modal-queue');
       }
 
-      function openConfirm(title, msg, onOk) {
+      function openConfirm(title, msg, onOk, okStyle) {
         document.getElementById('confirm-title').textContent = title;
         document.getElementById('confirm-msg').textContent = msg;
+        const okBtn = document.getElementById('confirm-ok');
+        okBtn.className = 'btn-m ' + (okStyle === 'primary' ? 'primary' : 'danger');
         pendingConfirmAction = onOk;
         openModal('modal-confirm');
       }
@@ -2098,12 +2100,23 @@
               renderAll();
             }
           } else if (act === 'archive') {
-            if (state.activeTimer && state.activeTimer.subjectId === sid) pauseActiveTimer(true);
-            state.subjects[idx].archived = true;
-            saveState();
-            renderManagerLists();
-            renderAll();
-            showToast('Đã chuyển "' + state.subjects[idx].name + '" sang mục Đã xong.', '');
+            const sub = state.subjects[idx];
+            openConfirm(
+              'Ẩn môn học',
+              'Ẩn môn "' + sub.name + '" khỏi màn hình chính? (Giờ học cũ vẫn được giữ nguyên, bạn có thể bấm Khôi phục lại bất cứ lúc nào.)',
+              function () {
+                const target = getSubjectById(sid);
+                if (!target) return;
+                if (state.activeTimer && state.activeTimer.subjectId === sid) pauseActiveTimer(true);
+                if (state.lastPaused && state.lastPaused.subjectId === sid) state.lastPaused = null;
+                target.archived = true;
+                saveState();
+                renderManagerLists();
+                renderAll();
+                showToast('Đã ẩn môn "' + target.name + '".', '');
+              },
+              'primary'
+            );
           } else if (act === 'restore') {
             state.subjects[idx].archived = false;
             saveState();
@@ -2117,17 +2130,21 @@
               const p = state.logsByDate[dk].pendingMs;
               if (p && p[sid] >= MIN_SYNC_MS) hasPending = true;
             });
-            const warn = hasPending
-              ? 'CẢNH BÁO: Môn này vẫn còn giờ CHƯA ĐỒNG BỘ. Bạn nên bấm Đồng bộ trước khi xóa. Vẫn muốn xóa hẳn?'
-              : 'Xóa hẳn môn "' + sub.name + '" khỏi ứng dụng?';
+            let warn = 'Xóa hẳn môn "' + sub.name + '" khỏi ứng dụng?';
+            if (hasPending) {
+              warn = 'CẢNH BÁO: Môn "' + sub.name + '" vẫn còn giờ CHƯA ĐỒNG BỘ. Bạn nên bấm Đồng bộ trước khi xóa. Vẫn muốn xóa hẳn?';
+            } else if (sub.core) {
+              warn = 'Xóa hẳn môn mặc định "' + sub.name + '" khỏi ứng dụng? (Dữ liệu trên Google Sheet không bị ảnh hưởng; sau này vẫn có thể tạo lại môn mới gắn vào cột ' + sub.targetCol + '.)';
+            }
             openConfirm('Xóa môn học', warn, function () {
               if (state.activeTimer && state.activeTimer.subjectId === sid) state.activeTimer = null;
+              if (state.lastPaused && state.lastPaused.subjectId === sid) state.lastPaused = null;
               state.subjects = state.subjects.filter(function (s) { return s.id !== sid; });
               saveState();
               renderManagerLists();
               renderAll();
               showToast('Đã xóa môn "' + sub.name + '".', '');
-            });
+            }, 'danger');
           }
         });
 
