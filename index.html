@@ -560,6 +560,255 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .toast.err { background: var(--red); }
     .toast.ok { background: var(--green); }
+  
+    .bottom-nav {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+    }
+    .nav-tab {
+      flex: 1;
+      height: 46px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+    .nav-tab.active {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
+      color: var(--primary);
+    }
+
+    .stats-view {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .stats-view.active {
+      display: flex;
+    }
+
+    .seg-bar {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 5px;
+    }
+    .seg-btn {
+      height: 36px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .seg-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 2px 8px rgba(37, 99, 235, 0.22);
+    }
+
+    .cmp-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+    .cmp-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .cmp-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .cmp-val {
+      font-size: 21px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 3px;
+    }
+    .cmp-sub {
+      font-size: 11px;
+      font-weight: 700;
+      margin-top: 3px;
+      color: var(--muted);
+    }
+    .cmp-sub.pos { color: var(--green); }
+    .cmp-sub.neg { color: var(--red); }
+
+    .chart-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .chart-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .chart-title { font-size: 13px; font-weight: 700; }
+    .chart-sub { font-size: 11px; font-weight: 600; color: var(--muted); }
+    .chart-canvas-wrap {
+      position: relative;
+      width: 100%;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .chart-canvas {
+      display: block;
+      width: 100%;
+      height: 210px;
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-top: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #475569;
+    }
+    .leg-item { display: inline-flex; align-items: center; gap: 5px; }
+    .leg-dot { width: 9px; height: 9px; border-radius: 3px; flex-shrink: 0; }
+
+    .table-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+    }
+    .subj-stat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      padding: 9px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .subj-stat-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .subj-stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .subj-stat-bar-bg {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .subj-stat-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .matrix-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+    .matrix-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+    .matrix-tbl th, .matrix-tbl td {
+      padding: 7px 6px;
+      border-bottom: 1px solid #f1f5f9;
+      text-align: right;
+      white-space: nowrap;
+    }
+    .matrix-tbl th:first-child, .matrix-tbl td:first-child {
+      text-align: left;
+      position: sticky;
+      left: 0;
+      background: #ffffff;
+      font-weight: 700;
+      z-index: 1;
+      border-right: 1px solid #f1f5f9;
+    }
+    .matrix-tbl th {
+      background: #f8fafc;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .matrix-tbl tr.total-row td {
+      background: #f8fafc;
+      font-weight: 700;
+      color: var(--text);
+      border-top: 1px solid var(--border);
+    }
+
+    .reset-opt {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      margin-bottom: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .reset-opt:hover { background: #f1f5f9; }
+    .reset-opt-title { font-size: 13px; font-weight: 700; color: var(--text); }
+    .reset-opt-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .reset-opt-badge {
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--red);
+      background: var(--red-soft);
+      border: 1px solid #fecaca;
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .reset-opt.all-day {
+      border-color: #fecaca;
+      background: #fef2f2;
+    }
+    .note-preview {
+      font-size: 12px;
+      color: #334155;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 7px;
+    }
+    .note-preview b { color: var(--primary); }
+
   </style>
 </head>
 <body>
@@ -582,6 +831,7 @@
     </header>
 
     <main class="main">
+      <div id="view-timer" style="display:flex;flex-direction:column;gap:12px;">
       <div id="overrun-alert" class="alert-bar">
         <span id="overrun-text">Đồng hồ đã chạy hơn 6 tiếng. Kiểm tra lại nhé!</span>
         <button id="btn-overrun-fix" type="button">Dừng & Sửa</button>
@@ -654,14 +904,90 @@
         </div>
         <input id="day-note" class="note-input" type="text" placeholder="VD: Xong Sec 12 + 20 thẻ Anki..." />
       </section>
+      </div>
+
+      <div id="view-stats" class="stats-view">
+        <div class="seg-bar" role="tablist">
+          <button id="seg-day" class="seg-btn active" data-gran="day" type="button">Ngày</button>
+          <button id="seg-week" class="seg-btn" data-gran="week" type="button">Tuần</button>
+          <button id="seg-month" class="seg-btn" data-gran="month" type="button">Tháng</button>
+        </div>
+
+        <div class="date-bar">
+          <button id="st-prev" class="btn-nav" type="button" aria-label="Kỳ trước">‹</button>
+          <button id="st-reset-cur" class="date-center" type="button">
+            <span id="st-period-lbl" class="date-main">23/12/2026 (Wed)</span>
+            <span id="st-compare-lbl" class="date-route">Chạm để về kỳ hiện tại</span>
+          </button>
+          <button id="st-next" class="btn-nav" type="button" aria-label="Kỳ sau">›</button>
+        </div>
+
+        <div class="cmp-grid">
+          <div class="cmp-card">
+            <div class="cmp-lbl">Tổng kỳ này</div>
+            <div id="st-total-hrs" class="cmp-val">0.00h</div>
+            <div id="st-delta-lbl" class="cmp-sub">vs kỳ trước: --</div>
+          </div>
+          <div class="cmp-card">
+            <div class="cmp-lbl">Trung bình / Streak</div>
+            <div id="st-avg-hrs" class="cmp-val">0.00h/d</div>
+            <div id="st-streak-lbl" class="cmp-sub">Đạt KPI: 0 ngày</div>
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <div class="chart-head">
+            <div>
+              <div id="st-chart-title" class="chart-title">Biểu đồ cột chồng theo môn</div>
+              <div id="st-chart-sub" class="chart-sub">Đường nét đứt = KPI ngày</div>
+            </div>
+          </div>
+          <div class="chart-canvas-wrap">
+            <canvas id="st-chart" class="chart-canvas" width="412" height="210"></canvas>
+          </div>
+          <div id="st-legend" class="chart-legend"></div>
+        </div>
+
+        <div class="table-card">
+          <div class="chart-head">
+            <div class="chart-title">Tỷ trọng từng môn</div>
+            <div id="st-breakdown-sub" class="chart-sub">Xếp từ cao xuống thấp</div>
+          </div>
+          <div id="st-breakdown"></div>
+        </div>
+
+        <div class="table-card">
+          <div class="chart-head">
+            <div class="chart-title">Bảng đối chiếu chi tiết</div>
+            <div id="st-matrix-sub" class="chart-sub">Đơn vị: giờ (h)</div>
+          </div>
+          <div class="matrix-wrap">
+            <table id="st-matrix" class="matrix-tbl"></table>
+          </div>
+        </div>
+
+        <div class="table-card">
+          <div class="chart-head">
+            <div class="chart-title">Ghi chú & nội dung trong kỳ</div>
+            <div class="chart-sub">Local + đã sync</div>
+          </div>
+          <div id="st-notes"></div>
+        </div>
+      </div>
     </main>
 
-    <footer class="bottom-bar">
-      <button id="btn-sync" class="btn-sync" type="button">
-        <span id="sync-btn-text">Đồng bộ Sheet</span>
-        <span id="sync-badge" class="badge-cnt">0 ngày</span>
-      </button>
-      <button id="btn-reset-day" class="btn-foot danger" type="button">Reset ngày</button>
+    <footer class="bottom-bar" style="flex-direction:column;gap:8px;">
+      <div class="bottom-nav">
+        <button id="tab-timer" class="nav-tab active" type="button">⏱ Bấm giờ</button>
+        <button id="tab-stats" class="nav-tab" type="button">📊 Thống kê</button>
+      </div>
+      <div style="display:flex;gap:8px;width:100%;">
+        <button id="btn-sync" class="btn-sync" type="button">
+          <span id="sync-btn-text">Đồng bộ Sheet</span>
+          <span id="sync-badge" class="badge-cnt">0 ngày</span>
+        </button>
+        <button id="btn-reset-day" class="btn-foot danger" type="button">Reset...</button>
+      </div>
     </footer>
   </div>
 
@@ -807,6 +1133,23 @@
       <div class="modal-foot">
         <button class="btn-m" data-close="modal-queue" type="button">Đóng</button>
         <button id="btn-sync-from-queue" class="btn-m primary" type="button">Đồng bộ ngay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: Chon muc reset (xoa ca da sync tren app) -->
+  <div id="modal-reset-picker" class="modal-backdrop" style="z-index:115;">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2 id="reset-picker-title">Reset giờ hiển thị trên app</h2>
+        <button class="btn-close" data-close="modal-reset-picker" type="button">✕</button>
+      </div>
+      <p style="font-size:12px;color:#64748b;margin-bottom:10px;line-height:1.45;">
+        Chọn <b>từng môn</b> hoặc <b>cả ngày</b> để đưa về <code>00:00:00</code> ngay trên điện thoại (bao gồm cả phần <i>Đã sync</i>). Dữ liệu trên Google Sheet/Excel không bị tự xóa.
+      </p>
+      <div id="reset-picker-list"></div>
+      <div class="modal-foot">
+        <button class="btn-m" data-close="modal-reset-picker" type="button">Đóng</button>
       </div>
     </div>
   </div>
@@ -1133,40 +1476,98 @@
         renderAll();
       }
 
+      function wipeSubjectDisplay(subjectId, dateKey) {
+        const dk = dateKey || selectedDate;
+        const sub = getSubjectById(subjectId);
+        const name = sub ? sub.name : subjectId;
+        if (state.activeTimer && state.activeTimer.dateKey === dk && state.activeTimer.subjectId === subjectId) {
+          state.activeTimer = null;
+        }
+        if (state.lastPaused && state.lastPaused.dateKey === dk && state.lastPaused.subjectId === subjectId) {
+          state.lastPaused = null;
+        }
+        const dayLog = ensureDayLog(dk);
+        dayLog.pendingMs[subjectId] = 0;
+        dayLog.syncedMs[subjectId] = 0;
+        saveState();
+        showToast('Đã đưa ' + name + ' về 00:00:00 trên app', '');
+        renderAll();
+      }
+
       function resetSubject(subjectId) {
         const sub = getSubjectById(subjectId);
         const name = sub ? sub.name : subjectId;
+        const pendMs = getSubjectPendingMs(selectedDate, subjectId);
+        const syncMs = getSubjectSyncedMs(selectedDate, subjectId);
+        const totalHrs = msToHours(pendMs + syncMs).toFixed(2);
         openConfirm(
           'Reset môn ' + name,
-          'Đưa phần giờ CHỜ SYNC của môn "' + name + '" ngày ' + formatDisplayDate(selectedDate) + ' về 0? (Phần giờ đã đồng bộ lên Sheet vẫn được giữ nguyên.)',
-          function () {
-            if (state.activeTimer && state.activeTimer.dateKey === selectedDate && state.activeTimer.subjectId === subjectId) {
-              state.activeTimer = null;
-            }
-            const dayLog = ensureDayLog(selectedDate);
-            dayLog.pendingMs[subjectId] = 0;
-            saveState();
-            showToast('Đã reset giờ chờ sync của ' + name, '');
-            renderAll();
-          }
+          'Đưa toàn bộ giờ của môn "' + name + '" ngày ' + formatDisplayDate(selectedDate) + ' (hiện ' + totalHrs + 'h, gồm cả phần Đã sync) về 00:00:00 trên app? Dữ liệu trên Excel/Sheet không bị tự xóa.',
+          function () { wipeSubjectDisplay(subjectId, selectedDate); },
+          'danger'
         );
       }
 
-      function resetCurrentDay() {
-        openConfirm(
-          'Reset toàn bộ ngày ' + formatDisplayDate(selectedDate),
-          'Đưa toàn bộ phần giờ CHỜ SYNC của ngày này về 0? Các ngày khác trong hàng đợi và giờ đã đồng bộ lên Sheet không bị ảnh hưởng.',
-          function () {
-            if (state.activeTimer && state.activeTimer.dateKey === selectedDate) {
-              state.activeTimer = null;
+      function openResetPickerModal() {
+        const dk = selectedDate;
+        document.getElementById('reset-picker-title').textContent = 'Reset ngày ' + formatDisplayDate(dk);
+
+        let totalDayMs = 0;
+        const seen = new Set();
+        const rows = [];
+
+        for (let i = 0; i < state.subjects.length; i++) {
+          const s = state.subjects[i];
+          seen.add(s.id);
+          const ms = getSubjectPendingMs(dk, s.id) + getSubjectSyncedMs(dk, s.id);
+          totalDayMs += ms;
+          const syncHrs = msToHours(getSubjectSyncedMs(dk, s.id)).toFixed(2);
+          const pendHrs = msToHours(getSubjectPendingMs(dk, s.id)).toFixed(2);
+          rows.push(
+            '<button type="button" class="reset-opt" data-reset-sid="' + s.id + '">' +
+              '<div>' +
+                '<div class="reset-opt-title"><span class="subj-dot" style="display:inline-block;margin-right:6px;background:' + s.color + ';"></span>' + escapeHtml(s.name) + '</div>' +
+                '<div class="reset-opt-sub">Đã sync: ' + syncHrs + 'h · Chờ sync: +' + pendHrs + 'h</div>' +
+              '</div>' +
+              '<span class="reset-opt-badge">' + msToHours(ms).toFixed(2) + 'h → 0</span>' +
+            '</button>'
+          );
+        }
+
+        const dayLog = state.logsByDate[dk];
+        if (dayLog) {
+          Object.keys(dayLog.syncedMs || {}).forEach(function (sid) {
+            if (!seen.has(sid) && (dayLog.syncedMs[sid] || 0) > 0) {
+              const ms = (dayLog.pendingMs[sid] || 0) + (dayLog.syncedMs[sid] || 0);
+              totalDayMs += ms;
+              rows.push(
+                '<button type="button" class="reset-opt" data-reset-sid="' + sid + '">' +
+                  '<div>' +
+                    '<div class="reset-opt-title">' + escapeHtml(sid) + '</div>' +
+                    '<div class="reset-opt-sub">Môn cũ trong log</div>' +
+                  '</div>' +
+                  '<span class="reset-opt-badge">' + msToHours(ms).toFixed(2) + 'h → 0</span>' +
+                '</button>'
+              );
             }
-            const dayLog = ensureDayLog(selectedDate);
-            dayLog.pendingMs = {};
-            saveState();
-            showToast('Đã reset ngày ' + formatDisplayDate(selectedDate), '');
-            renderAll();
-          }
-        );
+          });
+        }
+
+        const allBtn =
+          '<button type="button" class="reset-opt all-day" data-reset-all="1">' +
+            '<div>' +
+              '<div class="reset-opt-title">Reset toàn bộ ngày ' + formatDisplayDate(dk) + '</div>' +
+              '<div class="reset-opt-sub">Xóa hết giờ hiển thị (cả Đã sync & Chờ sync) trên app</div>' +
+            '</div>' +
+            '<span class="reset-opt-badge">' + msToHours(totalDayMs).toFixed(2) + 'h → 0</span>' +
+          '</button>';
+
+        document.getElementById('reset-picker-list').innerHTML = allBtn + rows.join('');
+        openModal('modal-reset-picker');
+      }
+
+      function resetCurrentDay() {
+        openResetPickerModal();
       }
 
       function collectPendingDays() {
@@ -1365,6 +1766,7 @@
         renderNoteSection();
         updateSyncButton();
         checkOverrun();
+        if (activeTab === 'stats') renderStats();
       }
 
       function renderDateHeader() {
@@ -1999,6 +2401,78 @@
 
         document.getElementById('btn-sync').addEventListener('click', executeSync);
         document.getElementById('btn-reset-day').addEventListener('click', resetCurrentDay);
+        document.getElementById('reset-picker-list').addEventListener('click', function (e) {
+          const allBtn = e.target.closest('[data-reset-all]');
+          if (allBtn) {
+            const dk = selectedDate;
+            openConfirm(
+              'Reset toàn bộ ngày ' + formatDisplayDate(dk),
+              'Đưa TẤT CẢ giờ của ngày này (gồm cả Đã sync & Chờ sync) về 00:00:00 trên app? Dữ liệu trên Excel/Sheet không bị tự xóa.',
+              function () {
+                if (state.activeTimer && state.activeTimer.dateKey === dk) state.activeTimer = null;
+                if (state.lastPaused && state.lastPaused.dateKey === dk) state.lastPaused = null;
+                state.logsByDate[dk] = { pendingMs: {}, syncedMs: {}, note: '', lastSyncedNote: '' };
+                saveState();
+                closeModal('modal-reset-picker');
+                showToast('Đã reset toàn bộ ngày ' + formatDisplayDate(dk) + ' về 0', '');
+                renderAll();
+              },
+              'danger'
+            );
+            return;
+          }
+          const subBtn = e.target.closest('[data-reset-sid]');
+          if (!subBtn) return;
+          const sid = subBtn.dataset.resetSid;
+          const dk = selectedDate;
+          const sub = getSubjectById(sid);
+          const name = sub ? sub.name : sid;
+          openConfirm(
+            'Reset môn ' + name,
+            'Đưa giờ của môn "' + name + '" (gồm cả Đã sync & Chờ sync) về 00:00:00 trên app? Dữ liệu trên Excel/Sheet không bị tự xóa.',
+            function () {
+              wipeSubjectDisplay(sid, dk);
+              closeModal('modal-reset-picker');
+            },
+            'danger'
+          );
+        });
+
+        // Tab switching: Timer vs Stats
+        document.getElementById('tab-timer').addEventListener('click', function () {
+          activeTab = 'timer';
+          syncTabUi();
+          renderAll();
+        });
+        document.getElementById('tab-stats').addEventListener('click', function () {
+          activeTab = 'stats';
+          statsAnchorDate = selectedDate;
+          syncTabUi();
+          renderStats();
+        });
+
+        document.querySelectorAll('.seg-btn[data-gran]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            statsGran = this.dataset.gran;
+            document.querySelectorAll('.seg-btn[data-gran]').forEach(function (b) {
+              b.classList.toggle('active', b.dataset.gran === statsGran);
+            });
+            renderStats();
+          });
+        });
+
+        document.getElementById('st-prev').addEventListener('click', function () {
+          statsAnchorDate = shiftStatsAnchor(statsAnchorDate, statsGran, -1);
+          renderStats();
+        });
+        document.getElementById('st-next').addEventListener('click', function () {
+          statsAnchorDate = shiftStatsAnchor(statsAnchorDate, statsGran, 1);
+          renderStats();
+        });
+        document.getElementById('st-reset-cur').addEventListener('click', function () {
+          statsAnchorDate = getJstStudyDateKey();
+          renderStats();
+        });
         document.getElementById('btn-open-mgr').addEventListener('click', openSubjectManager);
         document.getElementById('btn-add-quick').addEventListener('click', openSubjectManager);
         document.getElementById('btn-open-queue').addEventListener('click', openQueueModal);
@@ -2193,6 +2667,364 @@
       if ('serviceWorker' in navigator) {
         window.addEventListener('load', function () {
           navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+
+
+      let activeTab = 'timer';
+      let statsGran = 'day';
+      let statsAnchorDate = selectedDate;
+
+      function syncTabUi() {
+        const isStats = activeTab === 'stats';
+        document.getElementById('view-timer').style.display = isStats ? 'none' : 'flex';
+        document.getElementById('view-stats').classList.toggle('active', isStats);
+        document.getElementById('tab-timer').classList.toggle('active', !isStats);
+        document.getElementById('tab-stats').classList.toggle('active', isStats);
+      }
+
+      function shiftStatsAnchor(dk, gran, dir) {
+        if (gran === 'day') return shiftDateKey(dk, dir);
+        if (gran === 'week') return shiftDateKey(dk, dir * 7);
+        const parts = dk.split('-').map(Number);
+        const d = new Date(Date.UTC(parts[0], parts[1] - 1 + dir, 1));
+        const maxDay = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+        const day = Math.min(parts[2], maxDay);
+        return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+      }
+
+      function getMondayKey(dk) {
+        const parts = dk.split('-').map(Number);
+        const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+        const offset = (d.getUTCDay() + 6) % 7;
+        return shiftDateKey(dk, -offset);
+      }
+
+      function getDayHoursBySubject(dk) {
+        const map = {};
+        const log = state.logsByDate[dk];
+        const ids = new Set();
+        for (let i = 0; i < state.subjects.length; i++) ids.add(state.subjects[i].id);
+        if (log) {
+          Object.keys(log.pendingMs || {}).forEach(function (k) { ids.add(k); });
+          Object.keys(log.syncedMs || {}).forEach(function (k) { ids.add(k); });
+        }
+        ids.forEach(function (sid) {
+          const ms = getSubjectPendingMs(dk, sid) + getSubjectSyncedMs(dk, sid);
+          if (ms > 0) map[sid] = msToHours(ms);
+        });
+        return map;
+      }
+
+      function buildPeriodBuckets(anchor, gran) {
+        if (gran === 'day') {
+          const curKeys = [anchor];
+          const prevKeys = [shiftDateKey(anchor, -1)];
+          return {
+            label: formatDisplayDate(anchor),
+            compareHint: 'So với ' + formatDisplayDate(prevKeys[0]),
+            curKeys: curKeys,
+            prevKeys: prevKeys,
+            buckets: curKeys.map(function (dk) {
+              const info = getDayInfo(dk);
+              return { key: dk, shortLabel: dk.slice(8, 10) + '/' + dk.slice(5, 7), dates: [dk], kpi: info.kpi };
+            })
+          };
+        }
+        if (gran === 'week') {
+          const mon = getMondayKey(anchor);
+          const prevMon = shiftDateKey(mon, -7);
+          const curKeys = [];
+          const prevKeys = [];
+          const dows = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+          for (let i = 0; i < 7; i++) {
+            curKeys.push(shiftDateKey(mon, i));
+            prevKeys.push(shiftDateKey(prevMon, i));
+          }
+          const sun = curKeys[6];
+          return {
+            label: 'Tuần ' + mon.slice(8, 10) + '/' + mon.slice(5, 7) + ' – ' + sun.slice(8, 10) + '/' + sun.slice(5, 7),
+            compareHint: 'So với tuần trước (' + prevMon.slice(8, 10) + '/' + prevMon.slice(5, 7) + ')',
+            curKeys: curKeys,
+            prevKeys: prevKeys,
+            buckets: curKeys.map(function (dk, idx) {
+              return { key: dk, shortLabel: dows[idx], dates: [dk], kpi: getDayInfo(dk).kpi };
+            })
+          };
+        }
+        // month
+        const parts = anchor.split('-').map(Number);
+        const y = parts[0], m = parts[1];
+        const daysInM = new Date(Date.UTC(y, m, 0)).getUTCDate();
+        const curKeys = [];
+        for (let d = 1; d <= daysInM; d++) {
+          curKeys.push(y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'));
+        }
+        const prevAnchor = shiftStatsAnchor(anchor, 'month', -1);
+        const pParts = prevAnchor.split('-').map(Number);
+        const pDays = new Date(Date.UTC(pParts[0], pParts[1], 0)).getUTCDate();
+        const prevKeys = [];
+        for (let d = 1; d <= pDays; d++) {
+          prevKeys.push(pParts[0] + '-' + String(pParts[1]).padStart(2, '0') + '-' + String(d).padStart(2, '0'));
+        }
+        // Group into 4-5 week buckets inside month for readable stacked columns
+        const buckets = [];
+        for (let start = 0; start < curKeys.length; start += 7) {
+          const slice = curKeys.slice(start, start + 7);
+          const kpiSum = slice.reduce(function (acc, dk) { return acc + getDayInfo(dk).kpi; }, 0);
+          buckets.push({
+            key: slice[0],
+            shortLabel: 'W' + (buckets.length + 1),
+            dates: slice,
+            kpi: kpiSum
+          });
+        }
+        return {
+          label: 'Tháng ' + m + ' / ' + y,
+          compareHint: 'So với Tháng ' + pParts[1] + '/' + pParts[0],
+          curKeys: curKeys,
+          prevKeys: prevKeys,
+          buckets: buckets
+        };
+      }
+
+      function renderStats() {
+        if (activeTab !== 'stats') return;
+        const period = buildPeriodBuckets(statsAnchorDate, statsGran);
+
+        document.getElementById('st-period-lbl').textContent = period.label;
+        document.getElementById('st-compare-lbl').textContent = period.compareHint + ' · Chạm để về hôm nay';
+
+        // Collect all subjects (active + any historical IDs)
+        const subjMeta = new Map();
+        state.subjects.forEach(function (s) {
+          subjMeta.set(s.id, { id: s.id, name: s.name, color: s.color });
+        });
+
+        let curTotal = 0;
+        let prevTotal = 0;
+        const subjTotals = {};
+        const bucketMaps = period.buckets.map(function (b) {
+          const m = {};
+          let bTotal = 0;
+          b.dates.forEach(function (dk) {
+            const dayMap = getDayHoursBySubject(dk);
+            Object.keys(dayMap).forEach(function (sid) {
+              if (!subjMeta.has(sid)) subjMeta.set(sid, { id: sid, name: sid, color: '#94a3b8' });
+              const h = dayMap[sid];
+              m[sid] = (m[sid] || 0) + h;
+              bTotal += h;
+              subjTotals[sid] = (subjTotals[sid] || 0) + h;
+            });
+          });
+          curTotal += bTotal;
+          return { bucket: b, map: m, total: bTotal };
+        });
+
+        period.prevKeys.forEach(function (dk) {
+          const dayMap = getDayHoursBySubject(dk);
+          Object.keys(dayMap).forEach(function (sid) { prevTotal += dayMap[sid]; });
+        });
+
+        const diff = Math.round((curTotal - prevTotal) * 100) / 100;
+        const pctDiff = prevTotal > 0 ? Math.round((diff / prevTotal) * 100) : null;
+        document.getElementById('st-total-hrs').textContent = curTotal.toFixed(2) + 'h';
+        const deltaEl = document.getElementById('st-delta-lbl');
+        if (diff > 0) {
+          deltaEl.textContent = '▲ +' + diff.toFixed(2) + 'h' + (pctDiff !== null ? ' (+' + pctDiff + '%)' : '');
+          deltaEl.className = 'cmp-sub pos';
+        } else if (diff < 0) {
+          deltaEl.textContent = '▼ ' + diff.toFixed(2) + 'h' + (pctDiff !== null ? ' (' + pctDiff + '%)' : '');
+          deltaEl.className = 'cmp-sub neg';
+        } else {
+          deltaEl.textContent = '= 0.00h so với kỳ trước';
+          deltaEl.className = 'cmp-sub';
+        }
+
+        const dayCount = period.curKeys.length;
+        const avg = curTotal / Math.max(1, dayCount);
+        document.getElementById('st-avg-hrs').textContent = avg.toFixed(2) + 'h/d';
+
+        let metDays = 0;
+        period.curKeys.forEach(function (dk) {
+          const info = getDayInfo(dk);
+          const dayMap = getDayHoursBySubject(dk);
+          const sum = Object.keys(dayMap).reduce(function (a, k) { return a + dayMap[k]; }, 0);
+          if (info.kpi > 0 && sum >= info.kpi) metDays++;
+        });
+        document.getElementById('st-streak-lbl').textContent = 'Đạt KPI: ' + metDays + '/' + dayCount + ' ngày';
+
+        // Legend
+        const subjList = Array.from(subjMeta.values()).filter(function (s) { return (subjTotals[s.id] || 0) > 0; });
+        if (subjList.length === 0) {
+          subjList.push.apply(subjList, state.subjects.filter(function (s) { return !s.archived; }).slice(0, 4));
+        }
+        document.getElementById('st-legend').innerHTML = subjList.map(function (s) {
+          return '<span class="leg-item"><span class="leg-dot" style="background:' + s.color + ';"></span>' + escapeHtml(s.name) + '</span>';
+        }).join('');
+
+        // Draw stacked bar chart on canvas
+        drawStackedChart(bucketMaps, subjList);
+
+        // Breakdown list
+        const sortedSubj = Object.keys(subjTotals)
+          .map(function (sid) {
+            const meta = subjMeta.get(sid) || { id: sid, name: sid, color: '#94a3b8' };
+            return { id: sid, name: meta.name, color: meta.color, hrs: subjTotals[sid] };
+          })
+          .sort(function (a, b) { return b.hrs - a.hrs; });
+
+        const bdEl = document.getElementById('st-breakdown');
+        if (sortedSubj.length === 0 || curTotal <= 0) {
+          bdEl.innerHTML = '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:12px 0;">Chưa có dữ liệu giờ học trong kỳ này.</div>';
+        } else {
+          bdEl.innerHTML = sortedSubj.map(function (item) {
+            const pct = curTotal > 0 ? Math.round((item.hrs / curTotal) * 100) : 0;
+            return (
+              '<div class="subj-stat-row">' +
+                '<div class="subj-stat-top">' +
+                  '<span><span class="subj-dot" style="display:inline-block;margin-right:6px;background:' + item.color + ';"></span>' + escapeHtml(item.name) + '</span>' +
+                  '<span>' + item.hrs.toFixed(2) + 'h <span style="color:#64748b;font-weight:600;">(' + pct + '%)</span></span>' +
+                '</div>' +
+                '<div class="subj-stat-bar-bg"><div class="subj-stat-bar-fill" style="width:' + pct + '%;background:' + item.color + ';"></div></div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        // Comparison matrix table (columns = buckets, rows = subjects + Total)
+        const tbl = document.getElementById('st-matrix');
+        if (sortedSubj.length === 0 || curTotal <= 0) {
+          tbl.innerHTML = '<tbody><tr><td style="text-align:center;color:#94a3b8;padding:14px;">Chưa có số liệu để lập bảng</td></tr></tbody>';
+        } else {
+          let headHtml = '<thead><tr><th>Môn</th>';
+          bucketMaps.forEach(function (bm) { headHtml += '<th>' + escapeHtml(bm.bucket.shortLabel) + '</th>'; });
+          headHtml += '<th>Tổng</th></tr></thead>';
+
+          let bodyHtml = '<tbody>';
+          sortedSubj.forEach(function (s) {
+            bodyHtml += '<tr><td><span class="subj-dot" style="display:inline-block;margin-right:5px;background:' + s.color + ';"></span>' + escapeHtml(s.name) + '</td>';
+            bucketMaps.forEach(function (bm) {
+              const v = bm.map[s.id] || 0;
+              bodyHtml += '<td>' + (v > 0 ? v.toFixed(1) : '·') + '</td>';
+            });
+            bodyHtml += '<td><b>' + s.hrs.toFixed(2) + '</b></td></tr>';
+          });
+          bodyHtml += '<tr class="total-row"><td>Tổng</td>';
+          bucketMaps.forEach(function (bm) {
+            bodyHtml += '<td>' + (bm.total > 0 ? bm.total.toFixed(1) : '0') + '</td>';
+          });
+          bodyHtml += '<td>' + curTotal.toFixed(2) + 'h</td></tr></tbody>';
+          tbl.innerHTML = headHtml + bodyHtml;
+        }
+
+        // Notes list in period
+        const notesEl = document.getElementById('st-notes');
+        const noteItems = [];
+        period.curKeys.forEach(function (dk) {
+          const log = state.logsByDate[dk];
+          const txt = log && (log.note || log.lastSyncedNote || '').trim();
+          if (txt) noteItems.push({ dk: dk, txt: txt });
+        });
+        if (noteItems.length === 0) {
+          notesEl.innerHTML = '<div style="font-size:12px;color:#94a3b8;">Chưa có ghi chú nào trong kỳ này.</div>';
+        } else {
+          notesEl.innerHTML = noteItems.map(function (n) {
+            return '<div class="note-preview"><b>' + n.dk.slice(8, 10) + '/' + n.dk.slice(5, 7) + ':</b> ' + escapeHtml(n.txt) + '</div>';
+          }).join('');
+        }
+      }
+
+      function drawStackedChart(bucketMaps, subjList) {
+        const canvas = document.getElementById('st-chart');
+        if (!canvas) return;
+        const dpr = window.devicePixelRatio || 1;
+        const rectW = canvas.parentElement.clientWidth || 380;
+        const cssW = Math.max(300, rectW);
+        const cssH = 210;
+        canvas.style.width = cssW + 'px';
+        canvas.style.height = cssH + 'px';
+        canvas.width = Math.round(cssW * dpr);
+        canvas.height = Math.round(cssH * dpr);
+
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, cssW, cssH);
+
+        const padL = 34, padR = 10, padT = 16, padB = 28;
+        const plotW = cssW - padL - padR;
+        const plotH = cssH - padT - padB;
+
+        let maxVal = 3;
+        bucketMaps.forEach(function (bm) {
+          maxVal = Math.max(maxVal, bm.total, bm.bucket.kpi || 0);
+        });
+        maxVal = Math.ceil(maxVal * 1.15);
+
+        // Gridlines & Y labels
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1;
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 10px -apple-system, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+
+        const ticks = 4;
+        for (let t = 0; t <= ticks; t++) {
+          const val = (maxVal / ticks) * t;
+          const y = padT + plotH - (val / maxVal) * plotH;
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(cssW - padR, y);
+          ctx.stroke();
+          ctx.fillText(val.toFixed(0) + 'h', padL - 5, y);
+        }
+
+        // KPI dashed reference line (average KPI in period)
+        const avgKpi = bucketMaps.reduce(function (a, b) { return a + (b.bucket.kpi || 0); }, 0) / Math.max(1, bucketMaps.length);
+        if (avgKpi > 0) {
+          const kpiY = padT + plotH - (avgKpi / maxVal) * plotH;
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = '#d97706';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(padL, kpiY);
+          ctx.lineTo(cssW - padR, kpiY);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        const n = Math.max(1, bucketMaps.length);
+        const stepW = plotW / n;
+        const barW = Math.min(36, Math.max(12, stepW * 0.58));
+
+        bucketMaps.forEach(function (bm, i) {
+          const x = padL + i * stepW + (stepW - barW) / 2;
+          let curY = padT + plotH;
+
+          subjList.forEach(function (s) {
+            const val = bm.map[s.id] || 0;
+            if (val <= 0) return;
+            const hPx = (val / maxVal) * plotH;
+            curY -= hPx;
+            ctx.fillStyle = s.color;
+            ctx.fillRect(x, curY, barW, hPx);
+          });
+
+          if (bm.total > 0) {
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '700 10px -apple-system, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText(bm.total.toFixed(1), x + barW / 2, curY - 2);
+          }
+
+          ctx.fillStyle = '#475569';
+          ctx.font = '600 10px -apple-system, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText(bm.bucket.shortLabel, x + barW / 2, padT + plotH + 6);
         });
       }
 
