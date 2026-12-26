@@ -112,7 +112,7 @@
 
     .main {
       flex: 1;
-      padding: 12px 14px 118px;
+      padding: 12px 14px calc(138px + env(safe-area-inset-bottom));
       display: flex;
       flex-direction: column;
       gap: 12px;
@@ -560,7 +560,7 @@
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     .toast.err { background: var(--red); }
     .toast.ok { background: var(--green); }
-  
+
     .bottom-nav {
       display: flex;
       gap: 6px;
@@ -808,7 +808,6 @@
       margin-bottom: 7px;
     }
     .note-preview b { color: var(--primary); }
-
   </style>
 </head>
 <body>
@@ -832,78 +831,78 @@
 
     <main class="main">
       <div id="view-timer" style="display:flex;flex-direction:column;gap:12px;">
-      <div id="overrun-alert" class="alert-bar">
-        <span id="overrun-text">Đồng hồ đã chạy hơn 6 tiếng. Kiểm tra lại nhé!</span>
-        <button id="btn-overrun-fix" type="button">Dừng & Sửa</button>
-      </div>
+        <div id="overrun-alert" class="alert-bar">
+          <span id="overrun-text">Đồng hồ đã chạy hơn 6 tiếng. Kiểm tra lại nhé!</span>
+          <button id="btn-overrun-fix" type="button">Dừng & Sửa</button>
+        </div>
 
-      <div class="date-bar">
-        <button id="btn-prev-day" class="btn-nav" type="button" aria-label="Ngày trước">‹</button>
-        <button id="btn-open-cal" class="date-center" type="button">
-          <span id="date-display" class="date-main">23/12/2026 (Wed) ▾</span>
-          <span id="date-route" class="date-route">CCNA → File CCNA (Cột F)</span>
-        </button>
-        <button id="btn-next-day" class="btn-nav" type="button" aria-label="Ngày sau">›</button>
-      </div>
+        <div class="date-bar">
+          <button id="btn-prev-day" class="btn-nav" type="button" aria-label="Ngày trước">‹</button>
+          <button id="btn-open-cal" class="date-center" type="button">
+            <span id="date-display" class="date-main">26/12/2026 (Sat) ▾</span>
+            <span id="date-route" class="date-route">CCNA → File CCNA (Cột F)</span>
+          </button>
+          <button id="btn-next-day" class="btn-nav" type="button" aria-label="Ngày sau">›</button>
+        </div>
 
-      <section class="summary-card">
-        <div class="summary-top">
-          <div>
-            <div class="summary-lbl">Tổng thời gian trong ngày</div>
-            <div class="summary-clock-row">
-              <span id="total-clock" class="summary-clock">00:00:00</span>
-              <span id="total-hours" class="summary-hrs">0.00h</span>
+        <section class="summary-card">
+          <div class="summary-top">
+            <div>
+              <div class="summary-lbl">Tổng thời gian trong ngày</div>
+              <div class="summary-clock-row">
+                <span id="total-clock" class="summary-clock">00:00:00</span>
+                <span id="total-hours" class="summary-hrs">0.00h</span>
+              </div>
+            </div>
+            <div class="kpi-col">
+              <span id="phase-tag" class="phase-tag">Nước rút CCNA</span>
+              <span id="kpi-pill" class="kpi-pill">KPI: 2.0h</span>
             </div>
           </div>
-          <div class="kpi-col">
-            <span id="phase-tag" class="phase-tag">Nước rút CCNA</span>
-            <span id="kpi-pill" class="kpi-pill">KPI: 2.0h</span>
+
+          <div class="progress-meta">
+            <span id="progress-ratio">0.00h / 2.0h</span>
+            <span id="progress-pct" class="pct-text">0%</span>
           </div>
-        </div>
-
-        <div class="progress-meta">
-          <span id="progress-ratio">0.00h / 2.0h</span>
-          <span id="progress-pct" class="pct-text">0%</span>
-        </div>
-        <div class="bar-track">
-          <div id="progress-bar" class="bar-fill"></div>
-        </div>
-
-        <div class="sync-strip">
-          <span>Đã sync: <strong id="synced-total" class="txt-green">0.00h</strong></span>
-          <span>·</span>
-          <span>Chờ sync: <strong id="pending-total" class="txt-amber">+0.00h</strong></span>
-        </div>
-      </section>
-
-      <section id="status-banner" class="status-banner">
-        <div class="sb-left">
-          <div class="sb-dot-wrap"><span class="sb-dot"></span></div>
-          <div class="sb-info">
-            <div id="sb-title" class="sb-title">Sẵn sàng học</div>
-            <div id="sb-sub" class="sb-sub">Bấm nút bên cạnh để bắt đầu</div>
+          <div class="bar-track">
+            <div id="progress-bar" class="bar-fill"></div>
           </div>
-        </div>
-        <button id="sb-btn" class="sb-btn start" type="button">▶ Bắt đầu</button>
-      </section>
 
-      <div class="sec-head">
-        <div class="sec-title">
-          Môn đang học
-          <span class="sec-hint">· Giữ ⋮⋮ để kéo</span>
-        </div>
-        <button id="btn-add-quick" class="btn-add-sub" type="button">+ Thêm môn</button>
-      </div>
+          <div class="sync-strip">
+            <span>Đã sync: <strong id="synced-total" class="txt-green">0.00h</strong></span>
+            <span>·</span>
+            <span>Chờ sync: <strong id="pending-total" class="txt-amber">+0.00h</strong></span>
+          </div>
+        </section>
 
-      <div id="subject-list" class="subject-list"></div>
+        <section id="status-banner" class="status-banner">
+          <div class="sb-left">
+            <div class="sb-dot-wrap"><span class="sb-dot"></span></div>
+            <div class="sb-info">
+              <div id="sb-title" class="sb-title">Sẵn sàng học</div>
+              <div id="sb-sub" class="sb-sub">Bấm nút bên cạnh để bắt đầu</div>
+            </div>
+          </div>
+          <button id="sb-btn" class="sb-btn start" type="button">▶ Bắt đầu</button>
+        </section>
 
-      <section class="note-card">
-        <div class="note-lbl">
-          <span id="note-target-lbl">Ghi chú ngày (Cột J · File CCNA)</span>
-          <span id="note-status" style="color:#94a3b8;font-weight:600;font-size:11px;"></span>
+        <div class="sec-head">
+          <div class="sec-title">
+            Môn đang học
+            <span class="sec-hint">· Giữ ⋮⋮ để kéo</span>
+          </div>
+          <button id="btn-add-quick" class="btn-add-sub" type="button">+ Thêm môn</button>
         </div>
-        <input id="day-note" class="note-input" type="text" placeholder="VD: Xong Sec 12 + 20 thẻ Anki..." />
-      </section>
+
+        <div id="subject-list" class="subject-list"></div>
+
+        <section class="note-card">
+          <div class="note-lbl">
+            <span id="note-target-lbl">Ghi chú ngày (Cột J · File CCNA)</span>
+            <span id="note-status" style="color:#94a3b8;font-weight:600;font-size:11px;"></span>
+          </div>
+          <input id="day-note" class="note-input" type="text" placeholder="VD: Xong Sec 12 + 20 thẻ Anki..." />
+        </section>
       </div>
 
       <div id="view-stats" class="stats-view">
@@ -916,7 +915,7 @@
         <div class="date-bar">
           <button id="st-prev" class="btn-nav" type="button" aria-label="Kỳ trước">‹</button>
           <button id="st-reset-cur" class="date-center" type="button">
-            <span id="st-period-lbl" class="date-main">23/12/2026 (Wed)</span>
+            <span id="st-period-lbl" class="date-main">26/12/2026 (Sat)</span>
             <span id="st-compare-lbl" class="date-route">Chạm để về kỳ hiện tại</span>
           </button>
           <button id="st-next" class="btn-nav" type="button" aria-label="Kỳ sau">›</button>
@@ -981,7 +980,7 @@
         <button id="tab-timer" class="nav-tab active" type="button">⏱ Bấm giờ</button>
         <button id="tab-stats" class="nav-tab" type="button">📊 Thống kê</button>
       </div>
-      <div style="display:flex;gap:8px;width:100%;">
+      <div id="timer-action-row" style="display:flex;gap:8px;width:100%;">
         <button id="btn-sync" class="btn-sync" type="button">
           <span id="sync-btn-text">Đồng bộ Sheet</span>
           <span id="sync-badge" class="badge-cnt">0 ngày</span>
@@ -1211,11 +1210,15 @@
       let selectedDate = lastKnownToday;
       let calYear = Number(selectedDate.slice(0, 4));
       let calMonth = Number(selectedDate.slice(5, 7));
+      let activeTab = 'timer';
+      let statsGran = 'day';
+      let statsAnchorDate = selectedDate;
       let isSyncing = false;
       let editingSubjectId = null;
       let pendingConfirmAction = null;
       let selectedNewColor = COLOR_PALETTE[5];
       let toastTimer = null;
+      let liveTickInterval = null;
 
       function loadState() {
         try {
@@ -1267,6 +1270,19 @@
 
       function hasApiCfg() {
         return !!(apiCfg.url && apiCfg.token);
+      }
+
+      function syncLiveTicker() {
+        if (state.activeTimer && !document.hidden) {
+          if (!liveTickInterval) {
+            liveTickInterval = setInterval(renderLiveTick, 1000);
+          }
+        } else {
+          if (liveTickInterval) {
+            clearInterval(liveTickInterval);
+            liveTickInterval = null;
+          }
+        }
       }
 
       async function callApi(action, payload) {
@@ -1321,6 +1337,10 @@
       function checkDayRollover() {
         const currentToday = getJstStudyDateKey();
         if (currentToday !== lastKnownToday) {
+          if (state.lastPaused && state.lastPaused.dateKey !== currentToday) {
+            state.lastPaused = null;
+            saveState();
+          }
           if (selectedDate === lastKnownToday && !state.activeTimer) {
             selectedDate = currentToday;
             lastKnownToday = currentToday;
@@ -1452,6 +1472,7 @@
         state.lastPaused = { dateKey, subjectId };
         state.activeTimer = null;
         saveState();
+        syncLiveTicker();
         if (!silent) {
           const sub = getSubjectById(subjectId);
           showToast('Đã tạm dừng ' + (sub ? sub.name : ''), '');
@@ -1471,6 +1492,7 @@
         state.activeTimer = { dateKey: dk, subjectId: subjectId, startTime: Date.now() };
         state.lastPaused = null;
         saveState();
+        syncLiveTicker();
         const sub = getSubjectById(subjectId);
         showToast('Đang học: ' + (sub ? sub.name : ''), 'ok');
         renderAll();
@@ -1490,6 +1512,7 @@
         dayLog.pendingMs[subjectId] = 0;
         dayLog.syncedMs[subjectId] = 0;
         saveState();
+        syncLiveTicker();
         showToast('Đã đưa ' + name + ' về 00:00:00 trên app', '');
         renderAll();
       }
@@ -1536,19 +1559,26 @@
 
         const dayLog = state.logsByDate[dk];
         if (dayLog) {
-          Object.keys(dayLog.syncedMs || {}).forEach(function (sid) {
-            if (!seen.has(sid) && (dayLog.syncedMs[sid] || 0) > 0) {
-              const ms = (dayLog.pendingMs[sid] || 0) + (dayLog.syncedMs[sid] || 0);
-              totalDayMs += ms;
-              rows.push(
-                '<button type="button" class="reset-opt" data-reset-sid="' + sid + '">' +
-                  '<div>' +
-                    '<div class="reset-opt-title">' + escapeHtml(sid) + '</div>' +
-                    '<div class="reset-opt-sub">Môn cũ trong log</div>' +
-                  '</div>' +
-                  '<span class="reset-opt-badge">' + msToHours(ms).toFixed(2) + 'h → 0</span>' +
-                '</button>'
-              );
+          const extraIds = new Set(
+            Object.keys(dayLog.pendingMs || {}).concat(Object.keys(dayLog.syncedMs || {}))
+          );
+          extraIds.forEach(function (sid) {
+            if (!seen.has(sid)) {
+              const pend = getSubjectPendingMs(dk, sid);
+              const sync = getSubjectSyncedMs(dk, sid);
+              const ms = pend + sync;
+              if (ms > 0) {
+                totalDayMs += ms;
+                rows.push(
+                  '<button type="button" class="reset-opt" data-reset-sid="' + sid + '">' +
+                    '<div>' +
+                      '<div class="reset-opt-title">' + escapeHtml(sid) + '</div>' +
+                      '<div class="reset-opt-sub">Môn đã xóa · Đã sync: ' + msToHours(sync).toFixed(2) + 'h · Chờ: +' + msToHours(pend).toFixed(2) + 'h</div>' +
+                    '</div>' +
+                    '<span class="reset-opt-badge">' + msToHours(ms).toFixed(2) + 'h → 0</span>' +
+                  '</button>'
+                );
+              }
             }
           });
         }
@@ -1703,6 +1733,7 @@
             }
           }
 
+          state.lastPaused = null;
           saveState();
           renderAll();
 
@@ -1857,7 +1888,7 @@
           return;
         }
 
-        if (state.lastPaused) {
+        if (state.lastPaused && state.lastPaused.dateKey === selectedDate) {
           const sub = getSubjectById(state.lastPaused.subjectId);
           if (sub && !sub.archived) {
             banner.className = 'status-banner paused';
@@ -1936,8 +1967,10 @@
       }
 
       function renderLiveTick() {
-        if (checkDayRollover()) return;
-        if (!state.activeTimer) return;
+        if (!state.activeTimer) {
+          syncLiveTicker();
+          return;
+        }
         renderSummary();
         renderStatusBanner();
         updateSyncButton();
@@ -2313,6 +2346,356 @@
         return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
       }
 
+      function syncTabUi() {
+        const isStats = activeTab === 'stats';
+        document.getElementById('view-timer').style.display = isStats ? 'none' : 'flex';
+        document.getElementById('view-stats').classList.toggle('active', isStats);
+        document.getElementById('tab-timer').classList.toggle('active', !isStats);
+        document.getElementById('tab-stats').classList.toggle('active', isStats);
+        document.getElementById('timer-action-row').style.display = isStats ? 'none' : 'flex';
+      }
+
+      function shiftStatsAnchor(dk, gran, dir) {
+        if (gran === 'day') return shiftDateKey(dk, dir);
+        if (gran === 'week') return shiftDateKey(dk, dir * 7);
+        const parts = dk.split('-').map(Number);
+        const d = new Date(Date.UTC(parts[0], parts[1] - 1 + dir, 1));
+        const maxDay = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+        const day = Math.min(parts[2], maxDay);
+        return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
+      }
+
+      function getMondayKey(dk) {
+        const parts = dk.split('-').map(Number);
+        const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
+        const offset = (d.getUTCDay() + 6) % 7;
+        return shiftDateKey(dk, -offset);
+      }
+
+      function getDayHoursBySubject(dk) {
+        const map = {};
+        const log = state.logsByDate[dk];
+        const ids = new Set();
+        for (let i = 0; i < state.subjects.length; i++) ids.add(state.subjects[i].id);
+        if (log) {
+          Object.keys(log.pendingMs || {}).forEach(function (k) { ids.add(k); });
+          Object.keys(log.syncedMs || {}).forEach(function (k) { ids.add(k); });
+        }
+        ids.forEach(function (sid) {
+          const ms = getSubjectPendingMs(dk, sid) + getSubjectSyncedMs(dk, sid);
+          const hrs = msToHours(ms);
+          if (hrs > 0) map[sid] = hrs;
+        });
+        return map;
+      }
+
+      function buildPeriodBuckets(anchor, gran) {
+        if (gran === 'day') {
+          const curKeys = [anchor];
+          const prevKeys = [shiftDateKey(anchor, -1)];
+          return {
+            label: formatDisplayDate(anchor),
+            compareHint: 'So với ' + formatDisplayDate(prevKeys[0]),
+            chartSub: 'Đường nét đứt = KPI ngày',
+            curKeys: curKeys,
+            prevKeys: prevKeys,
+            buckets: curKeys.map(function (dk) {
+              const info = getDayInfo(dk);
+              return { key: dk, shortLabel: dk.slice(8, 10) + '/' + dk.slice(5, 7), dates: [dk], kpi: info.kpi };
+            })
+          };
+        }
+        if (gran === 'week') {
+          const mon = getMondayKey(anchor);
+          const prevMon = shiftDateKey(mon, -7);
+          const curKeys = [];
+          const prevKeys = [];
+          const dows = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
+          for (let i = 0; i < 7; i++) {
+            curKeys.push(shiftDateKey(mon, i));
+            prevKeys.push(shiftDateKey(prevMon, i));
+          }
+          const sun = curKeys[6];
+          return {
+            label: 'Tuần ' + mon.slice(8, 10) + '/' + mon.slice(5, 7) + ' – ' + sun.slice(8, 10) + '/' + sun.slice(5, 7),
+            compareHint: 'So với tuần trước (' + prevMon.slice(8, 10) + '/' + prevMon.slice(5, 7) + ')',
+            chartSub: 'Đường nét đứt = KPI TB/ngày',
+            curKeys: curKeys,
+            prevKeys: prevKeys,
+            buckets: curKeys.map(function (dk, idx) {
+              return { key: dk, shortLabel: dows[idx], dates: [dk], kpi: getDayInfo(dk).kpi };
+            })
+          };
+        }
+        const parts = anchor.split('-').map(Number);
+        const y = parts[0], m = parts[1];
+        const daysInM = new Date(Date.UTC(y, m, 0)).getUTCDate();
+        const curKeys = [];
+        for (let d = 1; d <= daysInM; d++) {
+          curKeys.push(y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'));
+        }
+        const prevAnchor = shiftStatsAnchor(anchor, 'month', -1);
+        const pParts = prevAnchor.split('-').map(Number);
+        const pDays = new Date(Date.UTC(pParts[0], pParts[1], 0)).getUTCDate();
+        const prevKeys = [];
+        for (let d = 1; d <= pDays; d++) {
+          prevKeys.push(pParts[0] + '-' + String(pParts[1]).padStart(2, '0') + '-' + String(d).padStart(2, '0'));
+        }
+        const buckets = [];
+        for (let start = 0; start < curKeys.length; start += 7) {
+          const slice = curKeys.slice(start, start + 7);
+          const kpiSum = slice.reduce(function (acc, dk) { return acc + getDayInfo(dk).kpi; }, 0);
+          buckets.push({
+            key: slice[0],
+            shortLabel: 'W' + (buckets.length + 1),
+            dates: slice,
+            kpi: kpiSum
+          });
+        }
+        return {
+          label: 'Tháng ' + m + ' / ' + y,
+          compareHint: 'So với Tháng ' + pParts[1] + '/' + pParts[0],
+          chartSub: 'Đường nét đứt = KPI TB/tuần',
+          curKeys: curKeys,
+          prevKeys: prevKeys,
+          buckets: buckets
+        };
+      }
+
+      function renderStats() {
+        if (activeTab !== 'stats') return;
+        const period = buildPeriodBuckets(statsAnchorDate, statsGran);
+
+        document.getElementById('st-period-lbl').textContent = period.label;
+        document.getElementById('st-compare-lbl').textContent = period.compareHint + ' · Chạm để về hôm nay';
+        document.getElementById('st-chart-sub').textContent = period.chartSub;
+
+        const subjMeta = new Map();
+        state.subjects.forEach(function (s) {
+          subjMeta.set(s.id, { id: s.id, name: s.name, color: s.color });
+        });
+
+        let curTotal = 0;
+        let prevTotal = 0;
+        const subjTotals = {};
+        const bucketMaps = period.buckets.map(function (b) {
+          const m = {};
+          let bTotal = 0;
+          b.dates.forEach(function (dk) {
+            const dayMap = getDayHoursBySubject(dk);
+            Object.keys(dayMap).forEach(function (sid) {
+              if (!subjMeta.has(sid)) subjMeta.set(sid, { id: sid, name: sid, color: '#94a3b8' });
+              const h = dayMap[sid];
+              m[sid] = (m[sid] || 0) + h;
+              bTotal += h;
+              subjTotals[sid] = (subjTotals[sid] || 0) + h;
+            });
+          });
+          curTotal += bTotal;
+          return { bucket: b, map: m, total: bTotal };
+        });
+
+        period.prevKeys.forEach(function (dk) {
+          const dayMap = getDayHoursBySubject(dk);
+          Object.keys(dayMap).forEach(function (sid) { prevTotal += dayMap[sid]; });
+        });
+
+        const diff = Math.round((curTotal - prevTotal) * 100) / 100;
+        const pctDiff = prevTotal > 0 ? Math.round((diff / prevTotal) * 100) : null;
+        document.getElementById('st-total-hrs').textContent = curTotal.toFixed(2) + 'h';
+        const deltaEl = document.getElementById('st-delta-lbl');
+        if (diff > 0) {
+          deltaEl.textContent = '▲ +' + diff.toFixed(2) + 'h' + (pctDiff !== null ? ' (+' + pctDiff + '%)' : '');
+          deltaEl.className = 'cmp-sub pos';
+        } else if (diff < 0) {
+          deltaEl.textContent = '▼ ' + diff.toFixed(2) + 'h' + (pctDiff !== null ? ' (' + pctDiff + '%)' : '');
+          deltaEl.className = 'cmp-sub neg';
+        } else {
+          deltaEl.textContent = '= 0.00h so với kỳ trước';
+          deltaEl.className = 'cmp-sub';
+        }
+
+        const dayCount = period.curKeys.length;
+        const avg = curTotal / Math.max(1, dayCount);
+        document.getElementById('st-avg-hrs').textContent = avg.toFixed(2) + 'h/d';
+
+        let metDays = 0;
+        period.curKeys.forEach(function (dk) {
+          const info = getDayInfo(dk);
+          const dayMap = getDayHoursBySubject(dk);
+          const sum = Object.keys(dayMap).reduce(function (a, k) { return a + dayMap[k]; }, 0);
+          if (info.kpi > 0 && sum >= info.kpi) metDays++;
+        });
+        document.getElementById('st-streak-lbl').textContent = 'Đạt KPI: ' + metDays + '/' + dayCount + ' ngày';
+
+        const subjList = Array.from(subjMeta.values()).filter(function (s) { return (subjTotals[s.id] || 0) > 0; });
+        if (subjList.length === 0) {
+          subjList.push.apply(subjList, state.subjects.filter(function (s) { return !s.archived; }).slice(0, 4));
+        }
+        document.getElementById('st-legend').innerHTML = subjList.map(function (s) {
+          return '<span class="leg-item"><span class="leg-dot" style="background:' + s.color + ';"></span>' + escapeHtml(s.name) + '</span>';
+        }).join('');
+
+        drawStackedChart(bucketMaps, subjList);
+
+        const sortedSubj = Object.keys(subjTotals)
+          .filter(function (sid) { return subjTotals[sid] > 0; })
+          .map(function (sid) {
+            const meta = subjMeta.get(sid) || { id: sid, name: sid, color: '#94a3b8' };
+            return { id: sid, name: meta.name, color: meta.color, hrs: subjTotals[sid] };
+          })
+          .sort(function (a, b) { return b.hrs - a.hrs; });
+
+        const bdEl = document.getElementById('st-breakdown');
+        if (sortedSubj.length === 0 || curTotal <= 0) {
+          bdEl.innerHTML = '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:12px 0;">Chưa có dữ liệu giờ học trong kỳ này.</div>';
+        } else {
+          bdEl.innerHTML = sortedSubj.map(function (item) {
+            const pct = curTotal > 0 ? Math.round((item.hrs / curTotal) * 100) : 0;
+            return (
+              '<div class="subj-stat-row">' +
+                '<div class="subj-stat-top">' +
+                  '<span><span class="subj-dot" style="display:inline-block;margin-right:6px;background:' + item.color + ';"></span>' + escapeHtml(item.name) + '</span>' +
+                  '<span>' + item.hrs.toFixed(2) + 'h <span style="color:#64748b;font-weight:600;">(' + pct + '%)</span></span>' +
+                '</div>' +
+                '<div class="subj-stat-bar-bg"><div class="subj-stat-bar-fill" style="width:' + pct + '%;background:' + item.color + ';"></div></div>' +
+              '</div>'
+            );
+          }).join('');
+        }
+
+        const tbl = document.getElementById('st-matrix');
+        if (sortedSubj.length === 0 || curTotal <= 0) {
+          tbl.innerHTML = '<tbody><tr><td style="text-align:center;color:#94a3b8;padding:14px;">Chưa có số liệu để lập bảng</td></tr></tbody>';
+        } else {
+          let headHtml = '<thead><tr><th>Môn</th>';
+          bucketMaps.forEach(function (bm) { headHtml += '<th>' + escapeHtml(bm.bucket.shortLabel) + '</th>'; });
+          headHtml += '<th>Tổng</th></tr></thead>';
+
+          let bodyHtml = '<tbody>';
+          sortedSubj.forEach(function (s) {
+            bodyHtml += '<tr><td><span class="subj-dot" style="display:inline-block;margin-right:5px;background:' + s.color + ';"></span>' + escapeHtml(s.name) + '</td>';
+            bucketMaps.forEach(function (bm) {
+              const v = bm.map[s.id] || 0;
+              bodyHtml += '<td>' + (v > 0 ? v.toFixed(1) : '·') + '</td>';
+            });
+            bodyHtml += '<td><b>' + s.hrs.toFixed(2) + '</b></td></tr>';
+          });
+          bodyHtml += '<tr class="total-row"><td>Tổng</td>';
+          bucketMaps.forEach(function (bm) {
+            bodyHtml += '<td>' + (bm.total > 0 ? bm.total.toFixed(1) : '0') + '</td>';
+          });
+          bodyHtml += '<td>' + curTotal.toFixed(2) + 'h</td></tr></tbody>';
+          tbl.innerHTML = headHtml + bodyHtml;
+        }
+
+        const notesEl = document.getElementById('st-notes');
+        const noteItems = [];
+        period.curKeys.forEach(function (dk) {
+          const log = state.logsByDate[dk];
+          const txt = log && (log.note || log.lastSyncedNote || '').trim();
+          if (txt) noteItems.push({ dk: dk, txt: txt });
+        });
+        if (noteItems.length === 0) {
+          notesEl.innerHTML = '<div style="font-size:12px;color:#94a3b8;">Chưa có ghi chú nào trong kỳ này.</div>';
+        } else {
+          notesEl.innerHTML = noteItems.map(function (n) {
+            return '<div class="note-preview"><b>' + n.dk.slice(8, 10) + '/' + n.dk.slice(5, 7) + ':</b> ' + escapeHtml(n.txt) + '</div>';
+          }).join('');
+        }
+      }
+
+      function drawStackedChart(bucketMaps, subjList) {
+        const canvas = document.getElementById('st-chart');
+        if (!canvas) return;
+        const dpr = window.devicePixelRatio || 1;
+        const rectW = canvas.parentElement.clientWidth || 380;
+        const cssW = Math.max(300, rectW);
+        const cssH = 210;
+        canvas.style.width = cssW + 'px';
+        canvas.style.height = cssH + 'px';
+        canvas.width = Math.round(cssW * dpr);
+        canvas.height = Math.round(cssH * dpr);
+
+        const ctx = canvas.getContext('2d');
+        ctx.scale(dpr, dpr);
+        ctx.clearRect(0, 0, cssW, cssH);
+
+        const padL = 34, padR = 10, padT = 16, padB = 28;
+        const plotW = cssW - padL - padR;
+        const plotH = cssH - padT - padB;
+
+        let maxVal = 4;
+        bucketMaps.forEach(function (bm) {
+          maxVal = Math.max(maxVal, bm.total, bm.bucket.kpi || 0);
+        });
+        maxVal = Math.ceil((maxVal * 1.15) / 4) * 4;
+
+        ctx.strokeStyle = '#e2e8f0';
+        ctx.lineWidth = 1;
+        ctx.fillStyle = '#64748b';
+        ctx.font = '600 10px -apple-system, sans-serif';
+        ctx.textAlign = 'right';
+        ctx.textBaseline = 'middle';
+
+        const ticks = 4;
+        for (let t = 0; t <= ticks; t++) {
+          const val = (maxVal / ticks) * t;
+          const y = padT + plotH - (val / maxVal) * plotH;
+          ctx.beginPath();
+          ctx.moveTo(padL, y);
+          ctx.lineTo(cssW - padR, y);
+          ctx.stroke();
+          ctx.fillText(val.toFixed(0) + 'h', padL - 5, y);
+        }
+
+        const avgKpi = bucketMaps.reduce(function (a, b) { return a + (b.bucket.kpi || 0); }, 0) / Math.max(1, bucketMaps.length);
+        if (avgKpi > 0) {
+          const kpiY = padT + plotH - (avgKpi / maxVal) * plotH;
+          ctx.save();
+          ctx.setLineDash([4, 4]);
+          ctx.strokeStyle = '#d97706';
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.moveTo(padL, kpiY);
+          ctx.lineTo(cssW - padR, kpiY);
+          ctx.stroke();
+          ctx.restore();
+        }
+
+        const n = Math.max(1, bucketMaps.length);
+        const stepW = plotW / n;
+        const barW = Math.min(36, Math.max(12, stepW * 0.58));
+
+        bucketMaps.forEach(function (bm, i) {
+          const x = padL + i * stepW + (stepW - barW) / 2;
+          let curY = padT + plotH;
+
+          subjList.forEach(function (s) {
+            const val = bm.map[s.id] || 0;
+            if (val <= 0) return;
+            const hPx = (val / maxVal) * plotH;
+            curY -= hPx;
+            ctx.fillStyle = s.color;
+            ctx.fillRect(x, curY, barW, hPx);
+          });
+
+          if (bm.total > 0) {
+            ctx.fillStyle = '#0f172a';
+            ctx.font = '700 10px -apple-system, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'bottom';
+            ctx.fillText(bm.total.toFixed(1), x + barW / 2, curY - 2);
+          }
+
+          ctx.fillStyle = '#475569';
+          ctx.font = '600 10px -apple-system, sans-serif';
+          ctx.textAlign = 'center';
+          ctx.textBaseline = 'top';
+          ctx.fillText(bm.bucket.shortLabel, x + barW / 2, padT + plotH + 6);
+        });
+      }
+
       function wireEvents() {
         document.getElementById('btn-open-cfg').addEventListener('click', openCfgModal);
         document.getElementById('btn-conn-pill').addEventListener('click', openCfgModal);
@@ -2413,6 +2796,7 @@
                 if (state.lastPaused && state.lastPaused.dateKey === dk) state.lastPaused = null;
                 state.logsByDate[dk] = { pendingMs: {}, syncedMs: {}, note: '', lastSyncedNote: '' };
                 saveState();
+                syncLiveTicker();
                 closeModal('modal-reset-picker');
                 showToast('Đã reset toàn bộ ngày ' + formatDisplayDate(dk) + ' về 0', '');
                 renderAll();
@@ -2438,7 +2822,6 @@
           );
         });
 
-        // Tab switching: Timer vs Stats
         document.getElementById('tab-timer').addEventListener('click', function () {
           activeTab = 'timer';
           syncTabUi();
@@ -2499,17 +2882,17 @@
         document.querySelectorAll('#modal-edit .chip-btn').forEach(function (btn) {
           btn.addEventListener('click', function () {
             const delta = Number(this.dataset.delta);
-            const h = Number(document.getElementById('edit-hrs').value) || 0;
-            const m = Number(document.getElementById('edit-mins').value) || 0;
-            const nextTotal = Math.max(0, h * 60 + m + delta);
+            const h = Math.min(23, Math.max(0, Math.floor(Number(document.getElementById('edit-hrs').value) || 0)));
+            const m = Math.min(59, Math.max(0, Math.floor(Number(document.getElementById('edit-mins').value) || 0)));
+            const nextTotal = Math.min(23 * 60 + 59, Math.max(0, h * 60 + m + delta));
             document.getElementById('edit-hrs').value = Math.floor(nextTotal / 60);
             document.getElementById('edit-mins').value = nextTotal % 60;
           });
         });
         document.getElementById('btn-save-edit').addEventListener('click', function () {
           if (!editingSubjectId) return;
-          const h = Math.max(0, Number(document.getElementById('edit-hrs').value) || 0);
-          const m = Math.max(0, Number(document.getElementById('edit-mins').value) || 0);
+          const h = Math.min(23, Math.max(0, Math.floor(Number(document.getElementById('edit-hrs').value) || 0)));
+          const m = Math.min(59, Math.max(0, Math.floor(Number(document.getElementById('edit-mins').value) || 0)));
           const dayLog = ensureDayLog(selectedDate);
           dayLog.pendingMs[editingSubjectId] = (h * 60 + m) * 60000;
           saveState();
@@ -2615,6 +2998,7 @@
               if (state.lastPaused && state.lastPaused.subjectId === sid) state.lastPaused = null;
               state.subjects = state.subjects.filter(function (s) { return s.id !== sid; });
               saveState();
+              syncLiveTicker();
               renderManagerLists();
               renderAll();
               showToast('Đã xóa môn "' + sub.name + '".', '');
@@ -2658,6 +3042,7 @@
         });
 
         document.addEventListener('visibilitychange', function () {
+          syncLiveTicker();
           if (!document.hidden) {
             if (!checkDayRollover()) renderAll();
           }
@@ -2670,369 +3055,17 @@
         });
       }
 
-
-      let activeTab = 'timer';
-      let statsGran = 'day';
-      let statsAnchorDate = selectedDate;
-
-      function syncTabUi() {
-        const isStats = activeTab === 'stats';
-        document.getElementById('view-timer').style.display = isStats ? 'none' : 'flex';
-        document.getElementById('view-stats').classList.toggle('active', isStats);
-        document.getElementById('tab-timer').classList.toggle('active', !isStats);
-        document.getElementById('tab-stats').classList.toggle('active', isStats);
-      }
-
-      function shiftStatsAnchor(dk, gran, dir) {
-        if (gran === 'day') return shiftDateKey(dk, dir);
-        if (gran === 'week') return shiftDateKey(dk, dir * 7);
-        const parts = dk.split('-').map(Number);
-        const d = new Date(Date.UTC(parts[0], parts[1] - 1 + dir, 1));
-        const maxDay = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
-        const day = Math.min(parts[2], maxDay);
-        return d.getUTCFullYear() + '-' + String(d.getUTCMonth() + 1).padStart(2, '0') + '-' + String(day).padStart(2, '0');
-      }
-
-      function getMondayKey(dk) {
-        const parts = dk.split('-').map(Number);
-        const d = new Date(Date.UTC(parts[0], parts[1] - 1, parts[2]));
-        const offset = (d.getUTCDay() + 6) % 7;
-        return shiftDateKey(dk, -offset);
-      }
-
-      function getDayHoursBySubject(dk) {
-        const map = {};
-        const log = state.logsByDate[dk];
-        const ids = new Set();
-        for (let i = 0; i < state.subjects.length; i++) ids.add(state.subjects[i].id);
-        if (log) {
-          Object.keys(log.pendingMs || {}).forEach(function (k) { ids.add(k); });
-          Object.keys(log.syncedMs || {}).forEach(function (k) { ids.add(k); });
-        }
-        ids.forEach(function (sid) {
-          const ms = getSubjectPendingMs(dk, sid) + getSubjectSyncedMs(dk, sid);
-          if (ms > 0) map[sid] = msToHours(ms);
-        });
-        return map;
-      }
-
-      function buildPeriodBuckets(anchor, gran) {
-        if (gran === 'day') {
-          const curKeys = [anchor];
-          const prevKeys = [shiftDateKey(anchor, -1)];
-          return {
-            label: formatDisplayDate(anchor),
-            compareHint: 'So với ' + formatDisplayDate(prevKeys[0]),
-            curKeys: curKeys,
-            prevKeys: prevKeys,
-            buckets: curKeys.map(function (dk) {
-              const info = getDayInfo(dk);
-              return { key: dk, shortLabel: dk.slice(8, 10) + '/' + dk.slice(5, 7), dates: [dk], kpi: info.kpi };
-            })
-          };
-        }
-        if (gran === 'week') {
-          const mon = getMondayKey(anchor);
-          const prevMon = shiftDateKey(mon, -7);
-          const curKeys = [];
-          const prevKeys = [];
-          const dows = ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'];
-          for (let i = 0; i < 7; i++) {
-            curKeys.push(shiftDateKey(mon, i));
-            prevKeys.push(shiftDateKey(prevMon, i));
-          }
-          const sun = curKeys[6];
-          return {
-            label: 'Tuần ' + mon.slice(8, 10) + '/' + mon.slice(5, 7) + ' – ' + sun.slice(8, 10) + '/' + sun.slice(5, 7),
-            compareHint: 'So với tuần trước (' + prevMon.slice(8, 10) + '/' + prevMon.slice(5, 7) + ')',
-            curKeys: curKeys,
-            prevKeys: prevKeys,
-            buckets: curKeys.map(function (dk, idx) {
-              return { key: dk, shortLabel: dows[idx], dates: [dk], kpi: getDayInfo(dk).kpi };
-            })
-          };
-        }
-        // month
-        const parts = anchor.split('-').map(Number);
-        const y = parts[0], m = parts[1];
-        const daysInM = new Date(Date.UTC(y, m, 0)).getUTCDate();
-        const curKeys = [];
-        for (let d = 1; d <= daysInM; d++) {
-          curKeys.push(y + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0'));
-        }
-        const prevAnchor = shiftStatsAnchor(anchor, 'month', -1);
-        const pParts = prevAnchor.split('-').map(Number);
-        const pDays = new Date(Date.UTC(pParts[0], pParts[1], 0)).getUTCDate();
-        const prevKeys = [];
-        for (let d = 1; d <= pDays; d++) {
-          prevKeys.push(pParts[0] + '-' + String(pParts[1]).padStart(2, '0') + '-' + String(d).padStart(2, '0'));
-        }
-        // Group into 4-5 week buckets inside month for readable stacked columns
-        const buckets = [];
-        for (let start = 0; start < curKeys.length; start += 7) {
-          const slice = curKeys.slice(start, start + 7);
-          const kpiSum = slice.reduce(function (acc, dk) { return acc + getDayInfo(dk).kpi; }, 0);
-          buckets.push({
-            key: slice[0],
-            shortLabel: 'W' + (buckets.length + 1),
-            dates: slice,
-            kpi: kpiSum
-          });
-        }
-        return {
-          label: 'Tháng ' + m + ' / ' + y,
-          compareHint: 'So với Tháng ' + pParts[1] + '/' + pParts[0],
-          curKeys: curKeys,
-          prevKeys: prevKeys,
-          buckets: buckets
-        };
-      }
-
-      function renderStats() {
-        if (activeTab !== 'stats') return;
-        const period = buildPeriodBuckets(statsAnchorDate, statsGran);
-
-        document.getElementById('st-period-lbl').textContent = period.label;
-        document.getElementById('st-compare-lbl').textContent = period.compareHint + ' · Chạm để về hôm nay';
-
-        // Collect all subjects (active + any historical IDs)
-        const subjMeta = new Map();
-        state.subjects.forEach(function (s) {
-          subjMeta.set(s.id, { id: s.id, name: s.name, color: s.color });
-        });
-
-        let curTotal = 0;
-        let prevTotal = 0;
-        const subjTotals = {};
-        const bucketMaps = period.buckets.map(function (b) {
-          const m = {};
-          let bTotal = 0;
-          b.dates.forEach(function (dk) {
-            const dayMap = getDayHoursBySubject(dk);
-            Object.keys(dayMap).forEach(function (sid) {
-              if (!subjMeta.has(sid)) subjMeta.set(sid, { id: sid, name: sid, color: '#94a3b8' });
-              const h = dayMap[sid];
-              m[sid] = (m[sid] || 0) + h;
-              bTotal += h;
-              subjTotals[sid] = (subjTotals[sid] || 0) + h;
-            });
-          });
-          curTotal += bTotal;
-          return { bucket: b, map: m, total: bTotal };
-        });
-
-        period.prevKeys.forEach(function (dk) {
-          const dayMap = getDayHoursBySubject(dk);
-          Object.keys(dayMap).forEach(function (sid) { prevTotal += dayMap[sid]; });
-        });
-
-        const diff = Math.round((curTotal - prevTotal) * 100) / 100;
-        const pctDiff = prevTotal > 0 ? Math.round((diff / prevTotal) * 100) : null;
-        document.getElementById('st-total-hrs').textContent = curTotal.toFixed(2) + 'h';
-        const deltaEl = document.getElementById('st-delta-lbl');
-        if (diff > 0) {
-          deltaEl.textContent = '▲ +' + diff.toFixed(2) + 'h' + (pctDiff !== null ? ' (+' + pctDiff + '%)' : '');
-          deltaEl.className = 'cmp-sub pos';
-        } else if (diff < 0) {
-          deltaEl.textContent = '▼ ' + diff.toFixed(2) + 'h' + (pctDiff !== null ? ' (' + pctDiff + '%)' : '');
-          deltaEl.className = 'cmp-sub neg';
-        } else {
-          deltaEl.textContent = '= 0.00h so với kỳ trước';
-          deltaEl.className = 'cmp-sub';
-        }
-
-        const dayCount = period.curKeys.length;
-        const avg = curTotal / Math.max(1, dayCount);
-        document.getElementById('st-avg-hrs').textContent = avg.toFixed(2) + 'h/d';
-
-        let metDays = 0;
-        period.curKeys.forEach(function (dk) {
-          const info = getDayInfo(dk);
-          const dayMap = getDayHoursBySubject(dk);
-          const sum = Object.keys(dayMap).reduce(function (a, k) { return a + dayMap[k]; }, 0);
-          if (info.kpi > 0 && sum >= info.kpi) metDays++;
-        });
-        document.getElementById('st-streak-lbl').textContent = 'Đạt KPI: ' + metDays + '/' + dayCount + ' ngày';
-
-        // Legend
-        const subjList = Array.from(subjMeta.values()).filter(function (s) { return (subjTotals[s.id] || 0) > 0; });
-        if (subjList.length === 0) {
-          subjList.push.apply(subjList, state.subjects.filter(function (s) { return !s.archived; }).slice(0, 4));
-        }
-        document.getElementById('st-legend').innerHTML = subjList.map(function (s) {
-          return '<span class="leg-item"><span class="leg-dot" style="background:' + s.color + ';"></span>' + escapeHtml(s.name) + '</span>';
-        }).join('');
-
-        // Draw stacked bar chart on canvas
-        drawStackedChart(bucketMaps, subjList);
-
-        // Breakdown list
-        const sortedSubj = Object.keys(subjTotals)
-          .map(function (sid) {
-            const meta = subjMeta.get(sid) || { id: sid, name: sid, color: '#94a3b8' };
-            return { id: sid, name: meta.name, color: meta.color, hrs: subjTotals[sid] };
-          })
-          .sort(function (a, b) { return b.hrs - a.hrs; });
-
-        const bdEl = document.getElementById('st-breakdown');
-        if (sortedSubj.length === 0 || curTotal <= 0) {
-          bdEl.innerHTML = '<div style="font-size:12px;color:#94a3b8;text-align:center;padding:12px 0;">Chưa có dữ liệu giờ học trong kỳ này.</div>';
-        } else {
-          bdEl.innerHTML = sortedSubj.map(function (item) {
-            const pct = curTotal > 0 ? Math.round((item.hrs / curTotal) * 100) : 0;
-            return (
-              '<div class="subj-stat-row">' +
-                '<div class="subj-stat-top">' +
-                  '<span><span class="subj-dot" style="display:inline-block;margin-right:6px;background:' + item.color + ';"></span>' + escapeHtml(item.name) + '</span>' +
-                  '<span>' + item.hrs.toFixed(2) + 'h <span style="color:#64748b;font-weight:600;">(' + pct + '%)</span></span>' +
-                '</div>' +
-                '<div class="subj-stat-bar-bg"><div class="subj-stat-bar-fill" style="width:' + pct + '%;background:' + item.color + ';"></div></div>' +
-              '</div>'
-            );
-          }).join('');
-        }
-
-        // Comparison matrix table (columns = buckets, rows = subjects + Total)
-        const tbl = document.getElementById('st-matrix');
-        if (sortedSubj.length === 0 || curTotal <= 0) {
-          tbl.innerHTML = '<tbody><tr><td style="text-align:center;color:#94a3b8;padding:14px;">Chưa có số liệu để lập bảng</td></tr></tbody>';
-        } else {
-          let headHtml = '<thead><tr><th>Môn</th>';
-          bucketMaps.forEach(function (bm) { headHtml += '<th>' + escapeHtml(bm.bucket.shortLabel) + '</th>'; });
-          headHtml += '<th>Tổng</th></tr></thead>';
-
-          let bodyHtml = '<tbody>';
-          sortedSubj.forEach(function (s) {
-            bodyHtml += '<tr><td><span class="subj-dot" style="display:inline-block;margin-right:5px;background:' + s.color + ';"></span>' + escapeHtml(s.name) + '</td>';
-            bucketMaps.forEach(function (bm) {
-              const v = bm.map[s.id] || 0;
-              bodyHtml += '<td>' + (v > 0 ? v.toFixed(1) : '·') + '</td>';
-            });
-            bodyHtml += '<td><b>' + s.hrs.toFixed(2) + '</b></td></tr>';
-          });
-          bodyHtml += '<tr class="total-row"><td>Tổng</td>';
-          bucketMaps.forEach(function (bm) {
-            bodyHtml += '<td>' + (bm.total > 0 ? bm.total.toFixed(1) : '0') + '</td>';
-          });
-          bodyHtml += '<td>' + curTotal.toFixed(2) + 'h</td></tr></tbody>';
-          tbl.innerHTML = headHtml + bodyHtml;
-        }
-
-        // Notes list in period
-        const notesEl = document.getElementById('st-notes');
-        const noteItems = [];
-        period.curKeys.forEach(function (dk) {
-          const log = state.logsByDate[dk];
-          const txt = log && (log.note || log.lastSyncedNote || '').trim();
-          if (txt) noteItems.push({ dk: dk, txt: txt });
-        });
-        if (noteItems.length === 0) {
-          notesEl.innerHTML = '<div style="font-size:12px;color:#94a3b8;">Chưa có ghi chú nào trong kỳ này.</div>';
-        } else {
-          notesEl.innerHTML = noteItems.map(function (n) {
-            return '<div class="note-preview"><b>' + n.dk.slice(8, 10) + '/' + n.dk.slice(5, 7) + ':</b> ' + escapeHtml(n.txt) + '</div>';
-          }).join('');
-        }
-      }
-
-      function drawStackedChart(bucketMaps, subjList) {
-        const canvas = document.getElementById('st-chart');
-        if (!canvas) return;
-        const dpr = window.devicePixelRatio || 1;
-        const rectW = canvas.parentElement.clientWidth || 380;
-        const cssW = Math.max(300, rectW);
-        const cssH = 210;
-        canvas.style.width = cssW + 'px';
-        canvas.style.height = cssH + 'px';
-        canvas.width = Math.round(cssW * dpr);
-        canvas.height = Math.round(cssH * dpr);
-
-        const ctx = canvas.getContext('2d');
-        ctx.scale(dpr, dpr);
-        ctx.clearRect(0, 0, cssW, cssH);
-
-        const padL = 34, padR = 10, padT = 16, padB = 28;
-        const plotW = cssW - padL - padR;
-        const plotH = cssH - padT - padB;
-
-        let maxVal = 3;
-        bucketMaps.forEach(function (bm) {
-          maxVal = Math.max(maxVal, bm.total, bm.bucket.kpi || 0);
-        });
-        maxVal = Math.ceil(maxVal * 1.15);
-
-        // Gridlines & Y labels
-        ctx.strokeStyle = '#e2e8f0';
-        ctx.lineWidth = 1;
-        ctx.fillStyle = '#64748b';
-        ctx.font = '600 10px -apple-system, sans-serif';
-        ctx.textAlign = 'right';
-        ctx.textBaseline = 'middle';
-
-        const ticks = 4;
-        for (let t = 0; t <= ticks; t++) {
-          const val = (maxVal / ticks) * t;
-          const y = padT + plotH - (val / maxVal) * plotH;
-          ctx.beginPath();
-          ctx.moveTo(padL, y);
-          ctx.lineTo(cssW - padR, y);
-          ctx.stroke();
-          ctx.fillText(val.toFixed(0) + 'h', padL - 5, y);
-        }
-
-        // KPI dashed reference line (average KPI in period)
-        const avgKpi = bucketMaps.reduce(function (a, b) { return a + (b.bucket.kpi || 0); }, 0) / Math.max(1, bucketMaps.length);
-        if (avgKpi > 0) {
-          const kpiY = padT + plotH - (avgKpi / maxVal) * plotH;
-          ctx.save();
-          ctx.setLineDash([4, 4]);
-          ctx.strokeStyle = '#d97706';
-          ctx.lineWidth = 1.4;
-          ctx.beginPath();
-          ctx.moveTo(padL, kpiY);
-          ctx.lineTo(cssW - padR, kpiY);
-          ctx.stroke();
-          ctx.restore();
-        }
-
-        const n = Math.max(1, bucketMaps.length);
-        const stepW = plotW / n;
-        const barW = Math.min(36, Math.max(12, stepW * 0.58));
-
-        bucketMaps.forEach(function (bm, i) {
-          const x = padL + i * stepW + (stepW - barW) / 2;
-          let curY = padT + plotH;
-
-          subjList.forEach(function (s) {
-            const val = bm.map[s.id] || 0;
-            if (val <= 0) return;
-            const hPx = (val / maxVal) * plotH;
-            curY -= hPx;
-            ctx.fillStyle = s.color;
-            ctx.fillRect(x, curY, barW, hPx);
-          });
-
-          if (bm.total > 0) {
-            ctx.fillStyle = '#0f172a';
-            ctx.font = '700 10px -apple-system, sans-serif';
-            ctx.textAlign = 'center';
-            ctx.textBaseline = 'bottom';
-            ctx.fillText(bm.total.toFixed(1), x + barW / 2, curY - 2);
-          }
-
-          ctx.fillStyle = '#475569';
-          ctx.font = '600 10px -apple-system, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.textBaseline = 'top';
-          ctx.fillText(bm.bucket.shortLabel, x + barW / 2, padT + plotH + 6);
-        });
+      if (state.lastPaused && state.lastPaused.dateKey !== selectedDate) {
+        state.lastPaused = null;
+        saveState();
       }
 
       wireEvents();
       initDragListeners();
       renderAll();
+      syncLiveTicker();
       loadBackendMeta(false);
-      setInterval(renderLiveTick, 1000);
+      setInterval(checkDayRollover, 60000);
     })();
   </script>
 </body>
